@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanji JFT 1–28 — Flashcard, Kuis &amp; Daftar Tabel</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #c0392b;
+      --accent-hover: #a93226;
+      --accent-soft: #fdf2f0;
+      --ok: #16a34a;
+      --ok-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-jp {
+      font-family: 'Noto Sans JP', system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Controls with >= 44px touch target */
+    .ui-control {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ui-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #94a3b8;
+      background-color: #fafafa;
+    }
+
+    .btn-mastered-active {
+      background-color: var(--ok-soft) !important;
+      border-color: var(--ok) !important;
+      color: var(--ok) !important;
+    }
+
+    /* Segmented Pill Nav */
+    .seg-wrap {
+      background-color: #e2e8f0;
+      border-radius: 14px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+    .seg-btn.is-active {
+      background-color: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Mode Selector Pills (Quiz) */
+    .mode-pill {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .mode-pill:hover {
+      color: var(--ink);
+    }
+    .mode-pill.is-active {
+      background-color: var(--surface);
+      color: var(--accent);
+      border-color: var(--line);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .mode-pill.is-active-warn {
+      background-color: var(--warn-soft);
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    /* Setting Option Pills */
+    .opt-pill {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-pill:hover {
+      border-color: #94a3b8;
+      color: var(--ink);
+    }
+    .opt-pill.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Quiz Answer Buttons */
+    .quiz-opt {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+    .quiz-opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .quiz-opt.is-correct .quiz-opt-letter {
+      background-color: var(--ok);
+      color: #ffffff;
+    }
+    .quiz-opt.is-wrong {
+      background-color: #fef2f2;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .quiz-opt.is-wrong .quiz-opt-letter {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .quiz-opt.is-dim {
+      opacity: 0.45;
+    }
+
+    /* Auto-advance bar (2s) */
+    @keyframes shrinkBar {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .auto-advance-bar {
+      animation: shrinkBar 2s linear forwards;
+    }
+
+    /* Pure Click/Tap Blur (NO :hover auto-reveal) */
+    .blur-cell {
+      filter: blur(6px);
+      -webkit-filter: blur(6px);
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      transition: filter 0.18s ease;
+    }
+    .blur-cell.revealed {
+      filter: none;
+      -webkit-filter: none;
+      user-select: auto;
+      -webkit-user-select: auto;
+    }
+
+    /* Table Styles */
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .vocab-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background-color: #fafafa;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .vocab-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f0f0f2;
+      vertical-align: middle;
+    }
+    .vocab-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-[820px] mx-auto px-4 sm:px-6 pt-6 pb-16 flex-1 flex flex-col">
+
+    <!-- ==================== HEADER (NON-STICKY) ==================== -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#c0392b] text-white flex items-center justify-center font-jp font-black text-xl shrink-0" style="box-shadow: 0 2px 6px rgba(192, 57, 43, 0.25);">
+            漢
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#18181b] leading-tight">Kanji JFT 1–28</h1>
+            <p class="text-xs sm:text-sm font-semibold text-[#475569]">560 kosakata siap latihan</p>
+          </div>
+        </div>
+
+        <!-- Action / Stat Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Clickable Hafal Pill with Progress Bar -->
+          <button id="btn-open-mastered" type="button" class="surface-card min-h-[44px] px-3.5 py-2 flex flex-col justify-center cursor-pointer hover:border-[#16a34a] transition-colors text-left">
+            <div class="flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#18181b]">
+              <svg class="w-4 h-4 text-[#16a34a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Hafal <span id="header-mastered-count" class="text-[#16a34a]">0</span> / 560</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#e4e4e7] rounded-full overflow-hidden mt-1">
+              <div id="header-mastered-bar" class="h-full bg-[#16a34a] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <!-- Best Score Pill -->
+          <div class="surface-card min-h-[44px] px-3.5 py-2 flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#52525b]">
+            <svg class="w-4 h-4 text-[#d97706] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>Skor <strong id="header-best-score" class="text-[#18181b]">0%</strong></span>
+            <span class="text-[#d4d4d8]">|</span>
+            <span>Srv <strong id="header-survival-best" class="text-[#18181b]">0</strong></span>
+          </div>
+
+          <!-- Reset Button -->
+          <button id="btn-header-reset" type="button" class="btn-secondary text-xs sm:text-[13px] px-3 text-[#52525b] hover:text-[#c0392b] hover:border-[#c0392b]">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SEGMENTED PILL NAVIGATION ==================== -->
+    <nav class="seg-wrap mb-6" aria-label="Navigasi Utama">
+      <button id="tab-flashcard" type="button" class="seg-btn is-active">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        <span>Flashcard</span>
+      </button>
+      <button id="tab-quiz" type="button" class="seg-btn">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Kuis</span>
+      </button>
+      <button id="tab-table" type="button" class="seg-btn">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+        <span>Tabel</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: FLASHCARD ==================== -->
+    <section id="view-flashcard" class="fade-in">
+      <!-- Filter Bar -->
+      <div class="surface-card p-3 sm:p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 flex-1">
+          <select id="fc-bab" class="ui-control flex-1 sm:w-44" aria-label="Pilih Bab Kanji">
+            <option value="all">Semua Bab (1–28)</option>
+          </select>
+          <select id="fc-status" class="ui-control flex-1 sm:w-40" aria-label="Filter Status Hafal">
+            <option value="all">Semua Status</option>
+            <option value="unmastered">Belum Hafal</option>
+            <option value="mastered">Sudah Hafal</option>
+          </select>
+        </div>
+        <button id="fc-shuffle" type="button" class="btn-secondary w-full sm:w-auto text-[#c0392b] border-[#f2c6c0] bg-[#fdf2f0] hover:bg-[#fae5e1]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          <span>Acak Kartu</span>
+        </button>
+      </div>
+
+      <!-- Deck Progress -->
+      <div class="mb-4 px-1">
+        <div class="flex items-center justify-between text-xs font-semibold text-[#52525b] mb-1.5">
+          <span id="fc-counter">1 / 560</span>
+          <span id="fc-deck-info" class="text-[#c0392b]">Kanji 1</span>
+        </div>
+        <div class="w-full h-1.5 bg-[#e4e4e7] rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="h-full bg-[#c0392b] rounded-full transition-all duration-200" style="width: 1%;"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="fc-empty" class="hidden surface-card py-16 px-6 text-center">
+        <p class="text-base font-bold text-[#18181b]">Tidak ada kartu pada filter ini</p>
+        <p class="text-sm text-[#52525b] mt-1">Ubah pilihan Bab atau Status Hafal untuk melanjutkan belajar.</p>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div id="fc-stage">
+        <div id="fc-card-wrapper" class="perspective-1000 w-full h-[310px] sm:h-[340px] cursor-pointer select-none mb-5">
+          <div id="fc-flip-inner" class="flip-inner">
+            <!-- Front -->
+            <div class="flip-face flex flex-col items-center justify-center p-6 sm:p-10 text-center">
+              <span id="fc-front-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#fdf2f0] text-[#c0392b] border border-[#f5d0ca] mb-6">Kanji 1</span>
+              <div id="fc-front-kanji" class="font-jp text-6xl sm:text-7xl font-black text-[#18181b] leading-normal mb-6">人</div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                Ketuk untuk balik
+              </span>
+            </div>
+            <!-- Back -->
+            <div class="flip-face flip-back flex flex-col items-center justify-center p-6 sm:p-10 text-center">
+              <span id="fc-back-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#f1f5f9] text-[#475569] mb-3">Kanji 1</span>
+              <div id="fc-back-kanji" class="font-jp text-3xl font-extrabold text-[#18181b] mb-2">人</div>
+              <div id="fc-back-reading" class="font-jp text-2xl sm:text-3xl font-extrabold text-[#c0392b] mb-3">ひと</div>
+              <div id="fc-back-meaning" class="text-lg sm:text-xl font-bold text-[#18181b]">Orang</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <button id="fc-prev" type="button" class="btn-secondary">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Sebelumnya</span>
+          </button>
+          <button id="fc-toggle-mastered" type="button" class="btn-secondary">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span id="fc-mastered-label">Tandai Hafal</span>
+          </button>
+          <button id="fc-next" type="button" class="btn-secondary">
+            <span>Berikutnya</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <p class="hidden sm:block text-center text-xs text-[#71717a] mt-4">
+          Pintasan: <kbd class="px-1.5 py-0.5 bg-white border border-[#e4e4e7] rounded text-[11px] font-semibold">Space</kbd> Balik &middot;
+          <kbd class="px-1.5 py-0.5 bg-white border border-[#e4e4e7] rounded text-[11px] font-semibold">&larr;</kbd> /
+          <kbd class="px-1.5 py-0.5 bg-white border border-[#e4e4e7] rounded text-[11px] font-semibold">&rarr;</kbd> Pindah &middot;
+          <kbd class="px-1.5 py-0.5 bg-white border border-[#e4e4e7] rounded text-[11px] font-semibold">H</kbd> Hafal
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KUIS TEBAKAN ==================== -->
+    <section id="view-quiz" class="hidden">
+      <!-- Mode Selector -->
+      <div class="bg-[#e9ebef] p-1 rounded-xl grid grid-cols-3 gap-1 mb-5">
+        <button id="qmode-btn-normal" type="button" class="mode-pill is-active">
+          <span>Normal</span>
+        </button>
+        <button id="qmode-btn-survival" type="button" class="mode-pill">
+          <span>Survival</span>
+          <span aria-hidden="true">❤️</span>
+        </button>
+        <button id="qmode-btn-review" type="button" class="mode-pill">
+          <span class="truncate">Review</span>
+          <span id="qmode-review-badge" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fffbeb] text-[#d97706] border border-[#fde68a]">0</span>
+        </button>
+      </div>
+
+      <!-- Setup Card -->
+      <div id="quiz-setup" class="surface-card p-5 sm:p-6 fade-in">
+        <h2 id="quiz-setup-title" class="text-lg font-bold text-[#18181b] mb-1">Kuis Normal</h2>
+        <p id="quiz-setup-desc" class="text-sm text-[#52525b] mb-5 leading-relaxed">
+          Pilih bab, durasi timer, dan jenis tebakan. Setelah menjawab, soal akan lanjut otomatis.
+        </p>
+
+        <div class="space-y-4 mb-6">
+          <!-- Bab -->
+          <div id="quiz-bab-wrapper" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label for="quiz-bab" class="text-sm font-semibold text-[#18181b]">Pilih Bab</label>
+            <select id="quiz-bab" class="ui-control sm:w-56">
+              <option value="all">Semua Bab (1–28)</option>
+            </select>
+          </div>
+
+          <!-- Timer Normal -->
+          <div id="quiz-duration-wrapper" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#18181b]">Timer per Soal</span>
+            <div class="grid grid-cols-3 gap-2 sm:w-56">
+              <button id="qdur-btn-5" type="button" class="opt-pill px-2">5 dtk</button>
+              <button id="qdur-btn-10" type="button" class="opt-pill px-2 is-active">10 dtk</button>
+              <button id="qdur-btn-15" type="button" class="opt-pill px-2">15 dtk</button>
+            </div>
+          </div>
+
+          <!-- Jumlah Soal (Normal) -->
+          <div id="quiz-count-wrapper" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#18181b]">Jumlah Soal</span>
+            <div class="grid grid-cols-3 gap-2 sm:w-56">
+              <button id="qcnt-btn-10" type="button" class="opt-pill px-2 is-active">10 Soal</button>
+              <button id="qcnt-btn-20" type="button" class="opt-pill px-2">20 Soal</button>
+              <button id="qcnt-btn-all" type="button" class="opt-pill px-2">Semua</button>
+            </div>
+          </div>
+
+          <!-- Jenis Tebakan -->
+          <div id="quiz-type-wrapper" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#18181b]">Jenis Tebakan</span>
+            <div class="grid grid-cols-3 gap-2 sm:w-64">
+              <button id="qtype-btn-arti" type="button" class="opt-pill px-2 is-active">Arti</button>
+              <button id="qtype-btn-hiragana" type="button" class="opt-pill px-2">Hiragana</button>
+              <button id="qtype-btn-campuran" type="button" class="opt-pill px-2">Campuran</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Empty State -->
+        <div id="quiz-review-empty" class="hidden rounded-xl bg-[#ecfdf5] border border-[#bbf7d0] p-6 text-center mb-4">
+          <p class="text-sm font-bold text-[#16a34a]">Mantap! Tidak ada kanji di daftar Review Salah.</p>
+          <p class="text-xs text-[#52525b] mt-1">Semua kanji yang salah dijawab atau waktu habis di mode lain akan otomatis terkumpul di sini.</p>
+        </div>
+
+        <!-- Review Info Bar -->
+        <div id="quiz-review-info" class="hidden rounded-xl bg-[#fffbeb] border border-[#fde68a] px-4 py-3 flex flex-wrap items-center justify-between gap-2 mb-5">
+          <span id="quiz-review-count-text" class="text-sm font-semibold text-[#d97706]">0 kanji perlu diulang</span>
+          <button id="btn-clear-wrong-list" type="button" class="text-xs font-bold text-[#c0392b] hover:underline cursor-pointer">
+            Kosongkan Daftar Salah
+          </button>
+        </div>
+
+        <button id="btn-quiz-start" type="button" class="btn-primary w-full text-base">
+          Mulai Kuis
+        </button>
+      </div>
+
+      <!-- Active Quiz Card -->
+      <div id="quiz-active" class="hidden surface-card p-5 sm:p-6 fade-in">
+        <!-- Header Bar -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-[#52525b]">
+            <span id="quiz-progress-text" class="px-2.5 py-1 rounded-lg bg-[#f4f4f5] text-[#18181b]">Soal 1 / 10</span>
+            <span id="quiz-lives-display" class="hidden px-2.5 py-1 rounded-lg bg-[#fef2f2] text-sm tracking-wide">❤️❤️❤️</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#16a34a]">Skor <span id="quiz-live-score">0</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-timer-text" class="text-sm font-bold text-[#c0392b] min-w-[46px] text-right">10 dtk</span>
+            <button id="btn-quiz-exit" type="button" class="text-xs font-semibold text-[#52525b] hover:text-[#c0392b] px-2 py-1 rounded-lg hover:bg-[#f4f4f5] cursor-pointer">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Progress Bar -->
+        <div class="w-full h-2.5 bg-[#e4e4e7] rounded-full overflow-hidden mb-6">
+          <div id="quiz-timer-bar" class="h-full bg-[#c0392b] rounded-full transition-all duration-100 ease-linear" style="width: 100%;"></div>
+        </div>
+
+        <!-- Question Prompt (no spoiler of the asked field!) -->
+        <div class="text-center py-3 sm:py-5 mb-5 bg-[#fafafa] border border-[#f0f0f2] rounded-xl px-4">
+          <div class="flex items-center justify-center gap-2 mb-3">
+            <span id="quiz-q-bab" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#fdf2f0] text-[#c0392b] border border-[#f5d0ca]">Kanji 1</span>
+            <span id="quiz-q-instruction" class="text-xs font-bold text-[#475569]">Pilih arti yang benar</span>
+          </div>
+          <div id="quiz-q-kanji" class="font-jp text-5xl sm:text-6xl font-black text-[#18181b] leading-normal">人</div>
+        </div>
+
+        <!-- 4 Multiple Choice Buttons -->
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+        <!-- Auto-Advance Feedback (NO Next button) -->
+        <div id="quiz-feedback-wrap" class="hidden rounded-xl border overflow-hidden">
+          <div id="quiz-feedback" class="px-4 pt-3 pb-1 text-sm font-bold text-center"></div>
+          <div class="px-4 pb-2.5 text-xs font-semibold text-[#475569] text-center">Otomatis lanjut dalam 2 detik...</div>
+          <div class="h-1.5 w-full bg-[#e2e8f0]">
+            <div id="quiz-auto-bar" class="h-full bg-[#c0392b]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Card -->
+      <div id="quiz-results" class="hidden surface-card p-6 sm:p-8 text-center fade-in">
+        <h2 id="res-title" class="text-2xl font-bold text-[#18181b] mb-1">Kuis Selesai!</h2>
+        <p id="res-subtitle" class="text-sm text-[#52525b] mb-6">Ringkasan hasil latihan kamu.</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#fafafa] border border-[#e4e4e7] rounded-xl p-4">
+            <div id="res-val-1" class="text-2xl sm:text-3xl font-bold text-[#c0392b]">0%</div>
+            <div id="res-lbl-1" class="text-xs font-semibold text-[#52525b] mt-1">Skor</div>
+          </div>
+          <div class="bg-[#ecfdf5] border border-[#bbf7d0] rounded-xl p-4">
+            <div id="res-val-2" class="text-2xl sm:text-3xl font-bold text-[#16a34a]">0</div>
+            <div id="res-lbl-2" class="text-xs font-semibold text-[#16a34a] mt-1">Benar</div>
+          </div>
+          <div class="bg-[#fef2f2] border border-[#fecaca] rounded-xl p-4">
+            <div id="res-val-3" class="text-2xl sm:text-3xl font-bold text-[#c0392b]">0</div>
+            <div id="res-lbl-3" class="text-xs font-semibold text-[#c0392b] mt-1">Salah</div>
+          </div>
+        </div>
+
+        <p id="res-best-note" class="text-sm font-semibold text-[#52525b] mb-6"></p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <button id="btn-res-retry" type="button" class="btn-primary w-full sm:w-44">Ulangi Lagi</button>
+          <button id="btn-res-settings" type="button" class="btn-secondary w-full sm:w-44">Pengaturan Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DAFTAR TABEL ==================== -->
+    <section id="view-table" class="hidden">
+      <!-- Search & Filter Card -->
+      <div class="surface-card p-4 mb-4">
+        <div class="flex flex-col sm:flex-row gap-2.5 mb-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-[#71717a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="tbl-search" type="text" placeholder="Cari kanji, hiragana, atau arti..." class="ui-control w-full pl-10" aria-label="Cari kosakata">
+          </div>
+          <div class="grid grid-cols-2 sm:flex gap-2.5">
+            <select id="tbl-bab" class="ui-control sm:w-40" aria-label="Filter Bab">
+              <option value="all">Semua Bab</option>
+            </select>
+            <select id="tbl-status" class="ui-control sm:w-36" aria-label="Filter Status Hafal">
+              <option value="all">Semua Status</option>
+              <option value="hafal">Sudah Hafal</option>
+              <option value="belum">Belum Hafal</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Blur Practice Mode Toolbar -->
+        <div class="pt-3 border-t border-[#f0f0f2] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-blur-reading" type="button" class="opt-pill text-xs px-3 min-h-[38px]">Blur Cara Baca</button>
+            <button id="btn-blur-meaning" type="button" class="opt-pill text-xs px-3 min-h-[38px]">Blur Arti</button>
+            <button id="btn-blur-reset" type="button" class="opt-pill text-xs px-3 min-h-[38px]">Tampilkan Semua</button>
+          </div>
+          <span id="tbl-count-badge" class="text-xs font-semibold text-[#52525b]">560 kosakata</span>
+        </div>
+        <p class="text-xs text-[#71717a] mt-2">
+          Ketuk sel buram untuk membuka, ketuk lagi untuk mem-blur.
+        </p>
+      </div>
+
+      <!-- Table Card -->
+      <div class="surface-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="vocab-table min-w-[560px]">
+            <thead>
+              <tr>
+                <th class="w-16">No</th>
+                <th class="w-32">Kanji</th>
+                <th class="w-40">Cara Baca</th>
+                <th>Arti</th>
+                <th class="w-28 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-body"></tbody>
+          </table>
+        </div>
+        <div id="tbl-empty" class="hidden py-12 px-4 text-center text-sm text-[#52525b]">
+          Tidak ada kosakata yang cocok dengan pencarianmu.
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-10 text-center text-xs text-[#71717a]">
+      Kanji JFT 1–28 &middot; 560 kosakata tersimpan lokal di perangkatmu
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: DAFTAR KANJI HAFAL ==================== -->
+  <div id="modal-mastered" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]">
+    <div class="bg-white border border-[#e4e4e7] rounded-2xl w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-4 border-b border-[#e4e4e7] flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-[#18181b]">Daftar Kanji Hafal</h3>
+          <p id="modal-mastered-subtitle" class="text-xs font-medium text-[#52525b] mt-0.5">0 kanji ditandai hafal</p>
+        </div>
+        <button id="btn-close-mastered" type="button" class="w-9 h-9 rounded-lg hover:bg-[#f4f4f5] text-[#52525b] text-xl leading-none cursor-pointer flex items-center justify-center" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-[#f0f0f2] bg-[#fafafa]">
+        <input id="modal-mastered-search" type="text" placeholder="Cari cepat di daftar hafal..." class="ui-control w-full" aria-label="Cari di daftar hafal">
+      </div>
+
+      <div id="modal-mastered-list" class="px-5 py-2 overflow-y-auto flex-1"></div>
+
+      <div class="px-5 py-3.5 border-t border-[#e4e4e7] bg-[#fafafa] flex items-center justify-between gap-2">
+        <button id="btn-clear-all-mastered" type="button" class="text-xs font-bold text-[#c0392b] hover:underline cursor-pointer">
+          Hapus Semua Hafal
+        </button>
+        <button id="btn-close-mastered-2" type="button" class="btn-secondary min-h-[38px] text-xs px-4">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI KUSTOM ==================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px]">
+    <div class="bg-white border border-[#e4e4e7] rounded-2xl w-full max-w-sm p-6 text-center shadow-xl">
+      <div class="w-11 h-11 rounded-full bg-[#fdf2f0] text-[#c0392b] flex items-center justify-center mx-auto mb-3">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      </div>
+      <h3 id="confirm-title" class="text-base font-bold text-[#18181b] mb-1.5">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-[#52525b] leading-relaxed mb-5">Apakah Anda yakin?</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="confirm-cancel" type="button" class="btn-secondary">Batal</button>
+        <button id="confirm-ok" type="button" class="btn-primary">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ============================================================
+      // DATA LENGKAP 560 KOSAKATA KANJI JFT 1-28 (28 BAB x 20 ITEM)
+      // Format: [kanji, hiragana, arti]
+      // ============================================================
+      var RAW_CHAPTERS = [
+        [["人","ひと","Orang"],["名前","なまえ","Nama"],["前","まえ","Depan"],["午前","ごぜん","AM (sebelum jam 12)"],["国","くに","Negara"],["国際","こくさい","Internasional"],["外国","がいこく","Luar negeri"],["私","わたし","Saya"],["父","ちち","Ayah"],["お父さん","おとうさん","Ayah (orang lain)"],["母","はは","Ibu"],["子供","こども","Anak"],["男の子","おとこのこ","Anak laki-laki"],["女の子","おんなのこ","Anak perempuan"],["日本","にほん","Jepang"],["~曜日","~ようび","Hari ..."],["~日","~にち","Tanggal ..."],["今日","きょう","Hari ini"],["昨日","きのう","Kemarin"],["明日","あした","Besok"]],
+        [["毎日","まいにち","Setiap hari"],["誕生日","たんじょうび","Hari ulang tahun"],["水","みず","Air"],["道","みち","Jalan"],["水道","すいどう","Saluran air (PAM)"],["食べます","たべます","Makan"],["食堂","しょくどう","Kantin"],["食事","しょくじ","Makan"],["飲みます","のみます","Minum"],["飲み物","のみもの","Minuman"],["日曜日","にちようび","Hari Minggu"],["月曜日","げつようび","Hari Senin"],["火曜日","かようび","Hari Selasa"],["水曜日","すいようび","Hari Rabu"],["木曜日","もくようび","Hari Kamis"],["金曜日","きんようび","Hari Jumat"],["土曜日","どようび","Hari Sabtu"],["魚","さかな","Ikan"],["広い","ひろい","Luas"],["広場","ひろば","Lapangan"]],
+        [["何","なに","Apa"],["年","とし","Tahun"],["去年","きょねん","Tahun lalu"],["来年","らいねん","Tahun depan"],["今年","ことし","Tahun ini"],["昨年","さくねん","Tahun lalu"],["今","いま","Sekarang"],["今週","こんしゅう","Minggu ini"],["今度","こんど","Lain kali"],["今月","こんげつ","Bulan ini"],["忙しい","いそがしい","Sibuk"],["南","みなみ","Selatan"],["先週","せんしゅう","Minggu lalu"],["週末","しゅうまつ","Akhir pekan"],["温度","おんど","Suhu"],["東","ひがし","Timur"],["東京","とうきょう","Tokyo"],["京都","きょうと","Kyoto"],["西","にし","Barat"],["北","きた","Utara"]],
+        [["朝","あさ","Pagi"],["昼","ひる","Siang"],["晩","ばん","Malam"],["夜","よる","Malam"],["~時","~じ","Jam"],["時","とき","Waktu / ketika"],["時間","じかん","Waktu"],["時計","とけい","Jam (dinding)"],["~分","~ふん","Menit"],["自分","じぶん","Diri sendiri"],["分けます","わけます","Membagi"],["~半","~はん","Setengah ..."],["読みます","よみます","Membaca"],["書きます","かきます","Menulis"],["読書","どくしょ","Bacaan"],["好きな","すきな","Suka"],["見ます","みます","Melihat"],["学びます","まなびます","Belajar"],["見学","けんがく","Meninjau"],["友達","ともだち","Teman"]],
+        [["場所","ばしょ","Tempat"],["所","ところ","Tempat"],["工場","こうじょう","Pabrik"],["古い","ふるい","Lama / usang"],["上","うえ","Atas"],["上手な","じょうずな","Pandai"],["~以上","~いじょう","Lebih dari ..."],["下","した","Bawah"],["急ぎます","いそぎます","Buru-buru"],["急に","きゅうに","Tiba-tiba"],["月","つき","Bulan"],["~月","~がつ","Bulan ..."],["今月","こんげつ","Bulan ini"],["正月","しょうがつ","Tahun baru"],["火","ひ","Api"],["木","き","Pohon"],["金","きん","Emas"],["お金","おかね","Uang"],["料金","りょうきん","Tarif / biaya"],["土","つち","Tanah"]],
+        [["会います","あいます","Bertemu"],["会社","かいしゃ","Perusahaan"],["会場","かいじょう","Titik kumpul / tempat acara"],["神社","じんじゃ","Kuil Shinto"],["来ます","きます","Datang"],["来週","らいしゅう","Minggu depan"],["行きます","いきます","Pergi"],["銀行","ぎんこう","Bank"],["持って行く","もっていく","Membawa pergi"],["乗ります","のります","Naik"],["車","くるま","Mobil"],["乗車","じょうしゃ","Naik kendaraan"],["大きい","おおきい","Besar"],["大学","だいがく","Universitas"],["大人","おとな","Dewasa"],["大切な","たいせつな","Penting"],["大変な","たいへんな","Berat (pekerjaan)"],["小さい","ちいさい","Kecil"],["学校","がっこう","Sekolah"],["小学校","しょうがっこう","SD"]],
+        [["安い","やすい","Murah"],["心","こころ","Hati"],["安心","あんしん","Lega"],["百","ひゃく","Seratusan"],["千","せん","Seribuan"],["万","まん","Sepuluh ribuan"],["~円","~えん","... yen"],["休み","やすみ","Istirahat"],["休日","きゅうじつ","Hari libur"],["映画","えいが","Film"],["計画","けいかく","Rencana"],["英語","えいご","Bahasa Inggris"],["勉強します","べんきょうします","Belajar"],["強い","つよい","Kuat"],["弱い","よわい","Lemah"],["買います","かいます","Membeli"],["買い物します","かいものします","Berbelanja"],["予定","よてい","Rencana"],["予約","よやく","Memesan"],["席","せき","Tempat duduk"]],
+        [["高い","たかい","Tinggi"],["高校","こうこう","SMA"],["中学校","ちゅうがっこう","SMP"],["低い","ひくい","Rendah"],["後ろ","うしろ","Belakang"],["午後","ごご","PM (setelah jam 12)"],["後","あと","Setelah"],["横","よこ","Sebelah"],["入ります","はいります","Masuk"],["入口","いりぐち","Pintu masuk"],["記入します","きにゅうします","Mengisi / menginput"],["入れます","いれます","Memasukkan"],["入院します","にゅういんします","Masuk RS"],["出ます","でます","Keluar"],["出します","だします","Mengeluarkan"],["出口","でぐち","Pintu keluar"],["出発します","しゅっぱつします","Berangkat"],["押します","おします","Menekan"],["引きます","ひきます","Menarik"],["~階","~かい","Lantai ..."]],
+        [["旅行します","りょこうします","Berwisata"],["旅館","りょかん","Penginapan"],["図書館","としょかん","Perpustakaan"],["学生","がくせい","Pelajar"],["留学します","りゅうがくします","Belajar di luar negeri"],["生活","せいかつ","Kehidupan"],["先生","せんせい","Guru"],["生まれます","うまれます","Lahir"],["生","なま","Mentah"],["連絡先","れんらくさき","Kontak yang bisa dihubungi"],["仕事","しごと","Pekerjaan"],["用事","ようじ","Keperluan"],["工事","こうじ","Pembangunan"],["元気な","げんきな","Sehat / semangat"],["天気","てんき","Cuaca"],["電車","でんしゃ","Kereta listrik"],["病気","びょうき","Sakit"],["空気","くうき","Udara"],["空","そら","Langit"],["犬","いぬ","Anjing"]],
+        [["働きます","はたらきます","Bekerja"],["動きます","うごきます","Bergerak"],["運動します","うんどうします","Olahraga"],["自動車","じどうしゃ","Mobil"],["作ります","つくります","Membuat"],["作文","さくぶん","Karangan"],["夕方","ゆうがた","Sore"],["~方","~かた","Cara ..."],["方法","ほうほう","Cara"],["音","おと","Suara"],["楽しい","たのしい","Gembira"],["音楽","おんがく","Musik"],["薬","くすり","Obat"],["習います","ならいます","Belajar"],["練習","れんしゅう","Berlatih"],["習慣","しゅうかん","Kebiasaan"],["話します","はなします","Berbicara"],["電話","でんわ","Telepon"],["番号","ばんごう","Nomor"],["同じ","おなじ","Sama"]],
+        [["季節","きせつ","Musim"],["春","はる","Musim semi"],["夏","なつ","Musim panas"],["秋","あき","Musim gugur"],["冬","ふゆ","Musim dingin"],["私","わたし","Saya"],["花","はな","Bunga"],["花見","はなみ","Melihat sakura"],["暑い","あつい","Panas"],["寒い","さむい","Dingin"],["晴れ","はれ","Cerah"],["雨","あめ","Hujan"],["雪","ゆき","Salju"],["風","かぜ","Angin"],["台風","たいふう","Topan"],["明るい","あかるい","Cerah / terang"],["説明します","せつめいします","Menjelaskan"],["小説","しょうせつ","Novel"],["町","まち","Kota"],["お寺","おてら","Kuil"]],
+        [["店","みせ","Toko"],["店員","てんいん","Pelayan toko"],["便利な","べんりな","Praktis"],["不便な","ふべんな","Tidak praktis"],["家","いえ","Rumah"],["家族","かぞく","Keluarga"],["静かな","しずかな","Sepi / tenang"],["有名な","ゆうめいな","Terkenal"],["多い","おおい","Banyak"],["少ない","すくない","Sedikit"],["少し","すこし","Sedikit"],["遠い","とおい","Jauh"],["近い","ちかい","Dekat"],["近所","きんじょ","Lingkungan sekitar"],["公園","こうえん","Taman"],["動物園","どうぶつえん","Kebun binatang"],["道具","どうぐ","Peralatan"],["送ります","おくります","Mengirim"],["右","みぎ","Kanan"],["左","ひだり","Kiri"]],
+        [["住みます","すみます","Tinggal"],["住所","じゅうしょ","Alamat"],["駅","えき","Stasiun"],["自転車","じてんしゃ","Sepeda"],["運転します","うんてんします","Menyetir"],["待ちます","まちます","Menunggu"],["持ちます","もちます","Membawa"],["中","なか","Dalam"],["止まります","とまります","Berhenti"],["中止","ちゅうし","Pembatalan"],["着きます","つきます","Sampai / tiba"],["着ます","きます","Memakai"],["到着します","とうちゃくします","Tiba"],["博物館","はくぶつかん","Museum"],["合います","あいます","Bertemu / cocok"],["試合","しあい","Pertandingan"],["都合","つごう","Keadaan / waktu"],["合格します","ごうかくします","Lolos (ujian)"],["難しい","むずかしい","Sulit"],["利用します","りようします","Memanfaatkan"]],
+        [["無料","むりょう","Gratis"],["材料","ざいりょう","Bahan baku"],["料理","りょうり","Masakan"],["言います","いいます","Mengatakan"],["教えます","おしえます","Memberitahu / mengajar"],["教科書","きょうかしょ","Buku pelajaran"],["教室","きょうしつ","Ruang kelas"],["貸します","かします","Meminjamkan"],["お湯","おゆ","Air panas"],["参加します","さんかします","Menghadiri"],["用意します","よういします","Mempersiapkan"],["全部","ぜんぶ","Semua"],["全員","ぜんいん","Semua anggota"],["お茶","おちゃ","Teh Jepang"],["お酒","おさけ","Sake"],["野菜","やさい","Sayuran"],["肉","にく","Daging"],["牛肉","ぎゅうにく","Daging sapi"],["豚肉","ぶたにく","Daging babi"],["卵","たまご","Telur"]],
+        [["医者","いしゃ","Dokter"],["痛い","いたい","Sakit"],["眠い","ねむい","Mengantuk"],["寝ます","ねます","Tidur"],["体","からだ","Badan"],["顔","かお","Wajah"],["笑います","わらいます","Tertawa"],["笑顔","えがお","Senyum"],["目","め","Mata"],["耳","みみ","Telinga"],["足","あし","Kaki"],["満足","まんぞく","Kepuasan"],["起きます","おきます","Bangun"],["歩きます","あるきます","Berjalan"],["散歩します","さんぽします","Jalan-jalan"],["走ります","はしります","Berlari"],["兄","あに","Kakak laki-laki"],["お兄さん","おにいさん","Kakak laki-laki (org lain)"],["姉","あね","Kakak perempuan"],["お姉さん","おねえさん","Kakak perempuan (org lain)"]],
+        [["理由","りゆう","Alasan"],["自由","じゆう","Bebas"],["調理","ちょうり","Memasak"],["調べます","しらべます","Memeriksa"],["意味","いみ","Arti"],["味","あじ","Rasa"],["甘い","あまい","Manis"],["辛い","からい","Pedas"],["苦手な","にがてな","Kurang mahir / lemah"],["苦労します","くろうします","Bersusah payah"],["手","て","Tangan"],["歌手","かしゅ","Penyanyi"],["机","つくえ","Meja"],["悪い","わるい","Buruk / jelek"],["使います","つかいます","Menggunakan"],["終わります","おわります","Selesai"],["取ります","とります","Mengambil"],["伝えます","つたえます","Menyampaikan"],["手伝います","てつだいます","Membantu"],["早い","はやい","Cepat"]],
+        [["妹","いもうと","Adik perempuan"],["弟","おとうと","Adik laki-laki"],["夫","おっと","Suami"],["妻","つま","Istri"],["親","おや","Orang tua"],["両親","りょうしん","Kedua orang tua"],["親切な","しんせつな","Baik hati"],["切ります","きります","Memotong"],["男","おとこ","Laki-laki"],["男性","だんせい","Pria"],["女","おんな","Perempuan"],["女性","じょせい","Wanita"],["お祝い","おいわい","Perayaan"],["結婚","けっこん","Menikah"],["幸せな","しあわせな","Bahagia"],["思います","おもいます","Mengira / berpikir"],["選びます","えらびます","Memilih"],["選手","せんしゅ","Atlet"],["客","きゃく","Tamu"],["観光客","かんこうきゃく","Wisatawan"]],
+        [["山","やま","Gunung"],["火山","かざん","Gunung berapi"],["川","かわ","Sungai"],["海","うみ","Laut"],["海岸","かいがん","Pantai"],["島","しま","Pulau"],["森","もり","Hutan"],["光ります","ひかります","Bersinar"],["観光地","かんこうち","Tempat wisata"],["地震","じしん","Gempa bumi"],["経験","けいけん","Pengalaman"],["試験","しけん","Ujian"],["写真","しゃしん","Foto"],["立ちます","たちます","Berdiri"],["泣きます","なきます","Menangis"],["注文","ちゅうもん","Memesan"],["文化","ぶんか","Budaya"],["禁煙","きんえん","Larangan merokok"],["禁止","きんし","Larangan"],["事故","じこ","Kecelakaan"]],
+        [["始まります","はじまります","Mulai"],["年始","ねんし","Awal tahun"],["申し込みます","もうしこみます","Mendaftar"],["米","こめ","Beras"],["特に","とくに","Khususnya"],["服","ふく","Pakaian"],["袋","ふくろ","Kantong"],["慣れます","なれます","Terbiasa"],["暗い","くらい","Gelap"],["起こります","おこります","Terjadi"],["色","いろ","Warna"],["赤い","あかい","Merah"],["黒い","くろい","Hitam"],["青い","あおい","Biru"],["白い","しろい","Putih"],["営業","えいぎょう","Bisnis / jam buka"],["授業","じゅぎょう","Pelajaran"],["卒業します","そつぎょうします","Lulus (sekolah)"],["案内します","あんないします","Memandu"],["商品","しょうひん","Produk"]],
+        [["塩","しお","Garam"],["油","あぶら","Minyak"],["量","りょう","Jumlah / porsi"],["焼きます","やきます","Membakar / memanggang"],["新しい","あたらしい","Baru"],["聞きます","ききます","Bertanya / mendengar"],["新聞","しんぶん","Koran"],["船","ふね","Kapal"],["遊びます","あそびます","Bermain"],["頭","あたま","Kepala"],["故障","こしょう","Rusak"],["絵","え","Gambar"],["泳ぎます","およぎます","Berenang"],["水泳","すいえい","Renang"],["お知らせ","おしらせ","Pengumuman"],["条件","じょうけん","Kondisi / syarat"],["開きます","ひらきます","Membuka"],["開きます","あきます","Terbuka / membuka"],["世界","せかい","Dunia"],["紙","かみ","Kertas"]],
+        [["値段","ねだん","Harga"],["消費税","しょうひぜい","Pajak konsumen"],["消します","けします","Memadamkan / menghapus"],["価格","かかく","Harga"],["重い","おもい","Berat"],["軽い","かるい","Ringan"],["変わります","かわります","Berubah"],["声","こえ","Suara"],["市","し","Kota"],["~点","~てん","Nilai / poin ..."],["必要な","ひつような","Perlu"],["要ります","いります","Memerlukan"],["返します","かえします","Mengembalikan"],["閉まります","しまります","Menutup"],["外","そと","Luar"],["外国","がいこく","Luar negeri"],["情報","じょうほう","Informasi"],["相談","そうだん","Konsultasi / musyawarah"],["質問","しつもん","Pertanyaan"],["問題","もんだい","Masalah"]],
+        [["洗います","あらいます","Mencuci"],["洗濯します","せんたくします","Mencuci pakaian"],["危険","きけん","Berbahaya"],["危ない","あぶない","Bahaya"],["捨てます","すてます","Membuang"],["決めます","きめます","Memutuskan"],["地震","じしん","Gempa bumi"],["設定します","せっていします","Mengatur"],["台所","だいどころ","Dapur"],["怒ります","おこります","Marah"],["心配な","しんぱいな","Khawatir"],["集まります","あつまります","Berkumpul"],["募集","ぼしゅう","Rekrutmen"],["集団","しゅうだん","Berkelompok"],["進みます","すすみます","Maju"],["最近","さいきん","Akhir-akhir ini"],["困ります","こまります","Bingung / kesulitan"],["違います","ちがいます","Salah / berbeda"],["増えます","ふえます","Meningkat"],["希望","きぼう","Harapan"]],
+        [["人生","じんせい","Kehidupan"],["若い","わかい","Muda"],["受付","うけつけ","Penerimaan tamu / resepsionis"],["出席します","しゅっせきします","Menghadiri"],["席","せき","Tempat duduk"],["お母さん","おかあさん","Ibu (orang lain)"],["雲","くも","Awan"],["曇り","くもり","Mendung"],["願います","ねがいます","Berharap / memohon"],["祈ります","いのります","Berdoa"],["空港","くうこう","Bandara"],["洋食","ようしょく","Makanan barat"],["和食","わしょく","Makanan Jepang"],["冷たい","つめたい","Dingin (benda/minuman)"],["自然","しぜん","Alam"],["熱い","あつい","Panas (benda/minuman)"],["参加者","さんかしゃ","Partisipan"],["願い事","ねがいごと","Harapan"],["長生き","ながいき","Umur panjang"],["仏教","ぶっきょう","Agama Buddha"]],
+        [["建てます","たてます","Mendirikan / membangun"],["健康","けんこう","Kesehatan"],["続けます","つづけます","Melanjutkan"],["考えます","かんがえます","Berpikir"],["役に立ちます","やくにたちます","Bermanfaat"],["借ります","かります","Meminjam"],["晴れ","はれ","Cerah"],["人気","にんき","Populer"],["出張します","しゅっちょうします","Dinas luar kota"],["地方","ちほう","Daerah / wilayah"],["予約します","よやくします","Memesan"],["喜びます","よろこびます","Bahagia / gembira"],["成長","せいちょう","Pertumbuhan"],["社長","しゃちょう","Direktur"],["調子","ちょうし","Kondisi"],["機能","きのう","Fungsi"],["省エネ","しょうエネ","Hemat energi"],["会議室","かいぎしつ","Ruang rapat"],["飲食","いんしょく","Makan minum"],["作家","さっか","Penulis"]],
+        [["中心","ちゅうしん","Pusat / inti"],["歴史","れきし","Sejarah"],["~世紀","~せいき","Abad ..."],["~的","~てき","Bersifat / ala ..."],["画家","がか","Pelukis"],["思い出","おもいで","Kenangan"],["~用","~よう","Untuk ..."],["負けます","まけます","Kalah"],["勝ちます","かちます","Menang"],["優勝します","ゆうしょうします","Menjuarai"],["優しい","やさしい","Baik hati / lembut"],["安全","あんぜん","Aman"],["病院","びょういん","Rumah sakit"],["~以下","~いか","Kurang dari ..."],["海外","かいがい","Luar negeri"],["定食","ていしょく","Menu paket / tetap"],["外食","がいしょく","Makan di luar"],["座ります","すわります","Duduk"],["正しい","ただしい","Benar"],["正座","せいざ","Duduk tegak (seiza)"]],
+        [["~級","~きゅう","Level ..."],["気持ち","きもち","Perasaan"],["相手","あいて","Lawan bicara / pasangan"],["信じます","しんじます","Percaya"],["自信","じしん","Percaya diri"],["朝食","ちょうしょく","Makan pagi"],["昼食","ちゅうしょく","Makan siang"],["夕食","ゆうしょく","Makan malam"],["出会います","であいます","Bertemu"],["給料","きゅうりょう","Gaji"],["不安","ふあん","Kecemasan"],["飛行機","ひこうき","Pesawat"],["忘れます","わすれます","Lupa"],["助けます","たすけます","Menolong"],["力","ちから","Kekuatan"],["体力","たいりょく","Kekuatan tubuh / stamina"],["知り合います","しりあいます","Saling mengenal"],["担当","たんとう","Penanggung jawab"],["報告","ほうこく","Laporan"],["形","かたち","Bentuk"]],
+        [["交流","こうりゅう","Pertukaran"],["~中","~ちゅう","Sedang ..."],["旅行中","りょこうちゅう","Sedang berwisata"],["~中","~じゅう","Seluruh ..."],["世界中","せかいじゅう","Seluruh dunia"],["一年中","いちねんじゅう","Sepanjang tahun"],["池","いけ","Kolam"],["本社","ほんしゃ","Kantor pusat"],["支社","ししゃ","Kantor cabang"],["楽な","らくな","Mudah / nyaman"],["交通","こうつう","Lalu lintas"],["普通","ふつう","Biasa"],["通ります","とおります","Melewati / melalui"],["皿","さら","Piring"],["売ります","うります","Menjual"],["販売機","はんばいき","Mesin penjual"],["郵便局","ゆうびんきょく","Kantor pos"],["成人式","せいじんしき","Upacara pendewasaan"],["飾ります","かざります","Menghias"],["込みます","こみます","Penuh / macet"]],
+        [["輸出","ゆしゅつ","Ekspor"],["輸入","ゆにゅう","Impor"],["会話","かいわ","Percakapan"],["答え","こたえ","Jawaban"],["読解","どっかい","Bacaan"],["表現","ひょうげん","Ungkapan / ekspresi"],["例文","れいぶん","Contoh kalimat"],["~枚","~まい","... lembar"],["横","よこ","Sebelah"],["連絡します","れんらくします","Menghubungi"],["熱","ねつ","Demam / panas"],["吸います","すいます","Merokok / menghirup"],["馬","うま","Kuda"],["鳥","とり","Burung"],["眠ります","ねむります","Tidur"],["石","いし","Batu"],["文法","ぶんぽう","Tata bahasa"],["文","ぶん","Kalimat"],["恋人","こいびと","Pacar"],["髪","かみ","Rambut"]]
+      ];
+
+      var KANJI_DATA = [];
+      for (var c = 0; c < RAW_CHAPTERS.length; c++) {
+        var chapter = RAW_CHAPTERS[c];
+        for (var j = 0; j < chapter.length; j++) {
+          var row = chapter[j];
+          KANJI_DATA.push({
+            id: (c + 1) + "-" + (j + 1),
+            bab: c + 1,
+            no: j + 1,
+            k: row[0],
+            y: row[1],
+            a: row[2]
+          });
+        }
+      }
+
+      // ============================================================
+      // LOCAL STORAGE (key: kanjiJftStateV1)
+      // ============================================================
+      var STORAGE_KEY = "kanjiJftStateV1";
+      var appState = {
+        memorizedIds: [],
+        bestScore: 0,
+        survivalBest: 0,
+        wrongKanjiIds: [],
+        quizDuration: 10
+      };
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (Array.isArray(parsed.memorizedIds)) appState.memorizedIds = parsed.memorizedIds;
+            if (typeof parsed.bestScore === "number") appState.bestScore = parsed.bestScore;
+            if (typeof parsed.survivalBest === "number") appState.survivalBest = parsed.survivalBest;
+            if (Array.isArray(parsed.wrongKanjiIds)) appState.wrongKanjiIds = parsed.wrongKanjiIds;
+            if (parsed.quizDuration === 5 || parsed.quizDuration === 10 || parsed.quizDuration === 15) {
+              appState.quizDuration = parsed.quizDuration;
+            }
+          }
+        } catch (err) {
+          // Safe fallback if storage is unavailable
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          // Safe fallback
+        }
+      }
+
+      // ============================================================
+      // UTILITIES
+      // ============================================================
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function populateBabSelect(el) {
+        if (!el) return;
+        for (var b = 1; b <= 28; b++) {
+          var opt = document.createElement("option");
+          opt.value = String(b);
+          opt.textContent = "Kanji " + b;
+          el.appendChild(opt);
+        }
+      }
+
+      // ============================================================
+      // RUNTIME STATE
+      // ============================================================
+      var activeTab = "flashcard";
+      var fcDeck = KANJI_DATA.slice();
+      var fcIndex = 0;
+      var fcFlipped = false;
+
+      var quizMode = "normal";      // normal | survival | review
+      var quizType = "arti";        // arti | hiragana | campuran
+      var quizNormalDuration = 10;  // 5 | 10 | 15
+      var quizNormalCount = "10";   // "10" | "20" | "all"
+      var quizQuestions = [];
+      var quizIndex = 0;
+      var quizCorrect = 0;
+      var quizWrong = 0;
+      var quizTimerLimit = 10;
+      var quizTimeLeft = 10;
+      var quizInterval = null;
+      var quizAutoTimeout = null;
+      var quizAnswered = false;
+      var survivalLives = 3;
+      var survivalPool = [];
+      var currentQ = null;
+      var reviewRemovedCount = 0;
+
+      var blurReading = false;
+      var blurMeaning = false;
+      var confirmCb = null;
+
+      // ============================================================
+      // GLOBAL STATS SYNC
+      // ============================================================
+      function updateStatsUI() {
+        var total = KANJI_DATA.length;
+        var count = appState.memorizedIds.length;
+        var pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        byId("header-mastered-count").textContent = String(count);
+        byId("header-mastered-bar").style.width = pct + "%";
+        byId("header-best-score").textContent = appState.bestScore + "%";
+        byId("header-survival-best").textContent = String(appState.survivalBest);
+
+        byId("qmode-review-badge").textContent = String(appState.wrongKanjiIds.length);
+        byId("quiz-review-count-text").textContent = appState.wrongKanjiIds.length + " kanji perlu diulang";
+      }
+
+      function toggleMemorized(id) {
+        var idx = appState.memorizedIds.indexOf(id);
+        if (idx === -1) {
+          appState.memorizedIds.push(id);
+        } else {
+          appState.memorizedIds.splice(idx, 1);
+        }
+        saveState();
+        updateStatsUI();
+        renderFlashcard();
+        renderTable();
+      }
+
+      function addWrongId(id) {
+        if (appState.wrongKanjiIds.indexOf(id) === -1) {
+          appState.wrongKanjiIds.push(id);
+          saveState();
+          updateStatsUI();
+        }
+      }
+
+      function removeWrongId(id) {
+        var idx = appState.wrongKanjiIds.indexOf(id);
+        if (idx > -1) {
+          appState.wrongKanjiIds.splice(idx, 1);
+          saveState();
+          updateStatsUI();
+        }
+      }
+
+      // ============================================================
+      // MODALS (Custom Confirm & Daftar Hafal)
+      // ============================================================
+      function openConfirm(title, message, onOk) {
+        byId("confirm-title").textContent = title;
+        byId("confirm-message").textContent = message;
+        confirmCb = onOk;
+        byId("modal-confirm").classList.remove("hidden");
+      }
+
+      function closeConfirm() {
+        byId("modal-confirm").classList.add("hidden");
+        confirmCb = null;
+      }
+
+      function openMasteredModal() {
+        byId("modal-mastered-search").value = "";
+        renderMasteredList();
+        byId("modal-mastered").classList.remove("hidden");
+      }
+
+      function closeMasteredModal() {
+        byId("modal-mastered").classList.add("hidden");
+      }
+
+      function renderMasteredList() {
+        var list = byId("modal-mastered-list");
+        var sub = byId("modal-mastered-subtitle");
+        var q = byId("modal-mastered-search").value.toLowerCase().trim();
+        list.innerHTML = "";
+
+        var allMemorized = KANJI_DATA.filter(function (d) {
+          return appState.memorizedIds.indexOf(d.id) > -1;
+        });
+
+        sub.textContent = allMemorized.length + " kanji ditandai hafal";
+
+        var items = allMemorized.filter(function (d) {
+          if (!q) return true;
+          return d.k.toLowerCase().indexOf(q) > -1 ||
+                 d.y.toLowerCase().indexOf(q) > -1 ||
+                 d.a.toLowerCase().indexOf(q) > -1;
+        });
+
+        if (items.length === 0) {
+          var empty = document.createElement("p");
+          empty.className = "text-center text-sm text-[#71717a] py-10";
+          empty.textContent = allMemorized.length === 0
+            ? "Belum ada kanji yang ditandai hafal."
+            : "Tidak ada hasil yang cocok.";
+          list.appendChild(empty);
+          return;
+        }
+
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-3 py-3 border-b border-[#f0f0f2] last:border-b-0";
+
+          var left = document.createElement("div");
+          left.className = "min-w-0";
+
+          var top = document.createElement("div");
+          top.className = "flex items-center gap-2 flex-wrap";
+
+          var babSpan = document.createElement("span");
+          babSpan.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fdf2f0] text-[#c0392b]";
+          babSpan.textContent = "Kanji " + item.bab;
+
+          var kanjiSpan = document.createElement("span");
+          kanjiSpan.className = "font-jp text-lg font-extrabold text-[#18181b]";
+          kanjiSpan.textContent = item.k;
+
+          var yomiSpan = document.createElement("span");
+          yomiSpan.className = "font-jp text-xs font-bold text-[#c0392b]";
+          yomiSpan.textContent = item.y;
+
+          top.appendChild(babSpan);
+          top.appendChild(kanjiSpan);
+          top.appendChild(yomiSpan);
+
+          var artiDiv = document.createElement("div");
+          artiDiv.className = "text-xs sm:text-sm text-[#52525b] mt-0.5 truncate";
+          artiDiv.textContent = item.a;
+
+          left.appendChild(top);
+          left.appendChild(artiDiv);
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.dataset.removeId = item.id;
+          delBtn.className = "min-h-[36px] px-3 rounded-lg border border-[#fecaca] bg-[#fef2f2] text-[#c0392b] text-xs font-bold hover:bg-[#c0392b] hover:text-white transition-colors shrink-0 cursor-pointer";
+          delBtn.textContent = "Hapus";
+
+          row.appendChild(left);
+          row.appendChild(delBtn);
+          list.appendChild(row);
+        }
+      }
+
+      // ============================================================
+      // NAVIGATION
+      // ============================================================
+      function switchTab(name) {
+        clearQuizTimers();
+        activeTab = name;
+        var tabs = ["flashcard", "quiz", "table"];
+        for (var i = 0; i < tabs.length; i++) {
+          var t = tabs[i];
+          var view = byId("view-" + t);
+          var btn = byId("tab-" + t);
+          if (t === name) {
+            view.classList.remove("hidden");
+            btn.classList.add("is-active");
+          } else {
+            view.classList.add("hidden");
+            btn.classList.remove("is-active");
+          }
+        }
+      }
+
+      // ============================================================
+      // FLASHCARD
+      // ============================================================
+      function applyFlashcardFilter() {
+        var babVal = byId("fc-bab").value;
+        var statusVal = byId("fc-status").value;
+
+        fcDeck = KANJI_DATA.filter(function (d) {
+          if (babVal !== "all" && d.bab !== parseInt(babVal, 10)) return false;
+          var isMem = appState.memorizedIds.indexOf(d.id) > -1;
+          if (statusVal === "unmastered" && isMem) return false;
+          if (statusVal === "mastered" && !isMem) return false;
+          return true;
+        });
+
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        var empty = byId("fc-empty");
+        var stage = byId("fc-stage");
+
+        if (fcDeck.length === 0) {
+          empty.classList.remove("hidden");
+          stage.classList.add("hidden");
+          byId("fc-counter").textContent = "0 / 0";
+          byId("fc-deck-info").textContent = "";
+          byId("fc-progress-bar").style.width = "0%";
+          return;
+        }
+
+        empty.classList.add("hidden");
+        stage.classList.remove("hidden");
+
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+        if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+
+        var item = fcDeck[fcIndex];
+        var pct = Math.round(((fcIndex + 1) / fcDeck.length) * 100);
+        byId("fc-counter").textContent = (fcIndex + 1) + " / " + fcDeck.length;
+        byId("fc-deck-info").textContent = "Kanji " + item.bab;
+        byId("fc-progress-bar").style.width = pct + "%";
+
+        byId("fc-front-badge").textContent = "Kanji " + item.bab;
+        byId("fc-back-badge").textContent = "Kanji " + item.bab;
+        byId("fc-front-kanji").textContent = item.k;
+        byId("fc-back-kanji").textContent = item.k;
+        byId("fc-back-reading").textContent = item.y;
+        byId("fc-back-meaning").textContent = item.a;
+
+        var inner = byId("fc-flip-inner");
+        if (fcFlipped) inner.classList.add("is-flipped");
+        else inner.classList.remove("is-flipped");
+
+        var isMem = appState.memorizedIds.indexOf(item.id) > -1;
+        var btn = byId("fc-toggle-mastered");
+        var lbl = byId("fc-mastered-label");
+        if (isMem) {
+          btn.classList.add("btn-mastered-active");
+          lbl.textContent = "Sudah Hafal";
+        } else {
+          btn.classList.remove("btn-mastered-active");
+          lbl.textContent = "Tandai Hafal";
+        }
+      }
+
+      // ============================================================
+      // QUIZ (Normal, Survival, Review Salah)
+      // ============================================================
+      function clearQuizTimers() {
+        if (quizInterval !== null) {
+          clearInterval(quizInterval);
+          quizInterval = null;
+        }
+        if (quizAutoTimeout !== null) {
+          clearTimeout(quizAutoTimeout);
+          quizAutoTimeout = null;
+        }
+      }
+
+      function setQuizMode(mode) {
+        clearQuizTimers();
+        quizMode = mode;
+
+        var nBtn = byId("qmode-btn-normal");
+        var sBtn = byId("qmode-btn-survival");
+        var rBtn = byId("qmode-btn-review");
+        nBtn.className = "mode-pill" + (mode === "normal" ? " is-active" : "");
+        sBtn.className = "mode-pill" + (mode === "survival" ? " is-active" : "");
+        rBtn.className = "mode-pill" + (mode === "review" ? " is-active-warn" : "");
+
+        byId("quiz-active").classList.add("hidden");
+        byId("quiz-results").classList.add("hidden");
+        byId("quiz-setup").classList.remove("hidden");
+
+        var title = byId("quiz-setup-title");
+        var desc = byId("quiz-setup-desc");
+        var babW = byId("quiz-bab-wrapper");
+        var durW = byId("quiz-duration-wrapper");
+        var cntW = byId("quiz-count-wrapper");
+        var typeW = byId("quiz-type-wrapper");
+        var empty = byId("quiz-review-empty");
+        var info = byId("quiz-review-info");
+        var startBtn = byId("btn-quiz-start");
+
+        if (mode === "normal") {
+          title.textContent = "Kuis Normal";
+          desc.textContent = "Pilih bab, durasi timer, jumlah soal, dan jenis tebakan. Setelah menjawab, soal akan lanjut otomatis.";
+          babW.classList.remove("hidden");
+          durW.classList.remove("hidden");
+          cntW.classList.remove("hidden");
+          typeW.classList.remove("hidden");
+          empty.classList.add("hidden");
+          info.classList.add("hidden");
+          startBtn.classList.remove("hidden");
+          startBtn.textContent = "Mulai Kuis";
+        } else if (mode === "survival") {
+          title.textContent = "Mode Survival (3 Nyawa)";
+          desc.textContent = "Soal acak tanpa batas! Timer mulai dari 10 detik dan otomatis makin cepat 1 detik setiap 5 jawaban benar (minimal 4 detik).";
+          babW.classList.remove("hidden");
+          durW.classList.add("hidden");
+          cntW.classList.add("hidden");
+          typeW.classList.remove("hidden");
+          empty.classList.add("hidden");
+          info.classList.add("hidden");
+          startBtn.classList.remove("hidden");
+          startBtn.textContent = "Mulai Survival";
+        } else {
+          title.textContent = "Review Khusus yang Salah";
+          desc.textContent = "Latih ulang kanji yang pernah salah atau waktu habis. Jawaban benar otomatis menghapus kanji dari daftar ini.";
+          babW.classList.add("hidden");
+          durW.classList.add("hidden");
+          cntW.classList.add("hidden");
+          if (appState.wrongKanjiIds.length === 0) {
+            typeW.classList.add("hidden");
+            info.classList.add("hidden");
+            startBtn.classList.add("hidden");
+            empty.classList.remove("hidden");
+          } else {
+            typeW.classList.remove("hidden");
+            info.classList.remove("hidden");
+            startBtn.classList.remove("hidden");
+            empty.classList.add("hidden");
+            startBtn.textContent = "Mulai Review Salah";
+          }
+        }
+        updateStatsUI();
+      }
+
+      function setQuizDuration(sec) {
+        quizNormalDuration = sec;
+        appState.quizDuration = sec;
+        saveState();
+        byId("qdur-btn-5").classList.toggle("is-active", sec === 5);
+        byId("qdur-btn-10").classList.toggle("is-active", sec === 10);
+        byId("qdur-btn-15").classList.toggle("is-active", sec === 15);
+      }
+
+      function setQuizCount(val) {
+        quizNormalCount = val;
+        byId("qcnt-btn-10").classList.toggle("is-active", val === "10");
+        byId("qcnt-btn-20").classList.toggle("is-active", val === "20");
+        byId("qcnt-btn-all").classList.toggle("is-active", val === "all");
+      }
+
+      function setQuizType(type) {
+        quizType = type;
+        byId("qtype-btn-arti").classList.toggle("is-active", type === "arti");
+        byId("qtype-btn-hiragana").classList.toggle("is-active", type === "hiragana");
+        byId("qtype-btn-campuran").classList.toggle("is-active", type === "campuran");
+      }
+
+      function buildQuestion(item) {
+        var askMode = quizType;
+        if (askMode === "campuran") {
+          askMode = Math.random() < 0.5 ? "arti" : "hiragana";
+        }
+        var isHira = askMode === "hiragana";
+        var correctText = isHira ? item.y : item.a;
+        var options = [correctText];
+        var pool = shuffle(KANJI_DATA.slice());
+
+        for (var i = 0; i < pool.length && options.length < 4; i++) {
+          var cand = isHira ? pool[i].y : pool[i].a;
+          if (cand && options.indexOf(cand) === -1) {
+            options.push(cand);
+          }
+        }
+        shuffle(options);
+
+        return {
+          item: item,
+          askMode: askMode,
+          correctText: correctText,
+          options: options
+        };
+      }
+
+      function renderLives() {
+        var el = byId("quiz-lives-display");
+        if (quizMode !== "survival") {
+          el.classList.add("hidden");
+          return;
+        }
+        el.classList.remove("hidden");
+        var out = "";
+        for (var i = 0; i < 3; i++) {
+          out += i < survivalLives ? "❤️" : "🖤";
+        }
+        el.textContent = out;
+      }
+
+      function startQuiz() {
+        clearQuizTimers();
+        var babVal = byId("quiz-bab").value;
+        var filtered = babVal === "all"
+          ? KANJI_DATA.slice()
+          : KANJI_DATA.filter(function (d) { return d.bab === parseInt(babVal, 10); });
+
+        quizIndex = 0;
+        quizCorrect = 0;
+        quizWrong = 0;
+        reviewRemovedCount = 0;
+
+        if (quizMode === "survival") {
+          survivalLives = 3;
+          survivalPool = filtered.slice();
+          currentQ = buildQuestion(survivalPool[Math.floor(Math.random() * survivalPool.length)]);
+        } else if (quizMode === "review") {
+          var revItems = KANJI_DATA.filter(function (d) {
+            return appState.wrongKanjiIds.indexOf(d.id) > -1;
+          });
+          if (revItems.length === 0) {
+            setQuizMode("review");
+            return;
+          }
+          shuffle(revItems);
+          quizQuestions = revItems.map(buildQuestion);
+          currentQ = quizQuestions[0];
+        } else {
+          shuffle(filtered);
+          var limit = quizNormalCount === "all" ? filtered.length : Math.min(parseInt(quizNormalCount, 10), filtered.length);
+          quizQuestions = filtered.slice(0, limit).map(buildQuestion);
+          currentQ = quizQuestions[0];
+        }
+
+        byId("quiz-setup").classList.add("hidden");
+        byId("quiz-results").classList.add("hidden");
+        byId("quiz-active").classList.remove("hidden");
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        clearQuizTimers();
+        quizAnswered = false;
+        if (!currentQ) {
+          showQuizResults();
+          return;
+        }
+
+        if (quizMode === "survival") {
+          quizTimerLimit = Math.max(4, 10 - Math.floor(quizCorrect / 5));
+          byId("quiz-progress-text").textContent = "Streak " + quizCorrect;
+        } else if (quizMode === "normal") {
+          quizTimerLimit = quizNormalDuration;
+          byId("quiz-progress-text").textContent = "Soal " + (quizIndex + 1) + " / " + quizQuestions.length;
+        } else {
+          quizTimerLimit = 10;
+          byId("quiz-progress-text").textContent = "Sisa " + (quizQuestions.length - quizIndex);
+        }
+
+        byId("quiz-live-score").textContent = String(quizCorrect);
+        renderLives();
+
+        byId("quiz-q-bab").textContent = "Kanji " + currentQ.item.bab;
+        byId("quiz-q-instruction").textContent = currentQ.askMode === "hiragana"
+          ? "Pilih cara baca (hiragana) yang benar"
+          : "Pilih arti yang benar";
+        byId("quiz-q-kanji").textContent = currentQ.item.k;
+
+        byId("quiz-feedback-wrap").classList.add("hidden");
+        byId("quiz-auto-bar").classList.remove("auto-advance-bar");
+
+        var container = byId("quiz-options");
+        container.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+
+        for (var i = 0; i < currentQ.options.length; i++) {
+          var optText = currentQ.options[i];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.val = optText;
+          btn.className = "quiz-opt";
+
+          var badge = document.createElement("span");
+          badge.className = "quiz-opt-letter";
+          badge.textContent = letters[i];
+
+          var label = document.createElement("span");
+          if (currentQ.askMode === "hiragana") label.className = "font-jp font-semibold";
+          label.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          container.appendChild(btn);
+        }
+
+        startQuizTimer();
+      }
+
+      function startQuizTimer() {
+        quizTimeLeft = quizTimerLimit;
+        updateTimerUI();
+        quizInterval = setInterval(function () {
+          quizTimeLeft -= 0.1;
+          if (quizTimeLeft <= 0) {
+            quizTimeLeft = 0;
+            updateTimerUI();
+            clearInterval(quizInterval);
+            quizInterval = null;
+            handleQuizTimeout();
+          } else {
+            updateTimerUI();
+          }
+        }, 100);
+      }
+
+      function updateTimerUI() {
+        var pct = Math.max(0, (quizTimeLeft / quizTimerLimit) * 100);
+        var bar = byId("quiz-timer-bar");
+        var txt = byId("quiz-timer-text");
+        var secs = Math.ceil(quizTimeLeft);
+        bar.style.width = pct + "%";
+        txt.textContent = secs + " dtk";
+
+        if (quizTimeLeft < 3 && quizTimeLeft > 0) {
+          bar.style.backgroundColor = "#d97706";
+          txt.style.color = "#d97706";
+        } else if (quizTimeLeft <= 0) {
+          bar.style.backgroundColor = "#c0392b";
+          txt.style.color = "#c0392b";
+        } else {
+          bar.style.backgroundColor = "#c0392b";
+          txt.style.color = "#c0392b";
+        }
+      }
+
+      function lockOptions(correctText, clickedBtn, isRight) {
+        var btns = byId("quiz-options").querySelectorAll(".quiz-opt");
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          b.disabled = true;
+          if (b.dataset.val === correctText) {
+            b.classList.add("is-correct");
+          } else if (clickedBtn && b === clickedBtn && !isRight) {
+            b.classList.add("is-wrong");
+          } else {
+            b.classList.add("is-dim");
+          }
+        }
+      }
+
+      function showAutoAdvanceFeedback(isRight, prefix) {
+        var wrap = byId("quiz-feedback-wrap");
+        var fb = byId("quiz-feedback");
+        var bar = byId("quiz-auto-bar");
+
+        wrap.classList.remove("hidden");
+        if (isRight) {
+          wrap.style.borderColor = "#bbf7d0";
+          wrap.style.backgroundColor = "#ecfdf5";
+          fb.style.color = "#16a34a";
+          bar.style.backgroundColor = "#16a34a";
+        } else {
+          wrap.style.borderColor = "#fecaca";
+          wrap.style.backgroundColor = "#fef2f2";
+          fb.style.color = "#c0392b";
+          bar.style.backgroundColor = "#c0392b";
+        }
+
+        fb.textContent = prefix + " " + currentQ.item.k + " (" + currentQ.item.y + ") — " + currentQ.item.a;
+
+        void bar.offsetWidth;
+        bar.classList.add("auto-advance-bar");
+        quizAutoTimeout = setTimeout(advanceQuiz, 2000);
+      }
+
+      function handleQuizAnswer(btn, val) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        clearQuizTimers();
+
+        var isRight = val === currentQ.correctText;
+        lockOptions(currentQ.correctText, btn, isRight);
+
+        if (isRight) {
+          quizCorrect++;
+          byId("quiz-live-score").textContent = String(quizCorrect);
+          if (quizMode === "review") {
+            removeWrongId(currentQ.item.id);
+            reviewRemovedCount++;
+          }
+          showAutoAdvanceFeedback(true, "Benar!");
+        } else {
+          quizWrong++;
+          addWrongId(currentQ.item.id);
+          if (quizMode === "survival") {
+            survivalLives--;
+            renderLives();
+          }
+          showAutoAdvanceFeedback(false, "Salah!");
+        }
+      }
+
+      function handleQuizTimeout() {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        quizWrong++;
+        addWrongId(currentQ.item.id);
+        if (quizMode === "survival") {
+          survivalLives--;
+          renderLives();
+        }
+        lockOptions(currentQ.correctText, null, false);
+        showAutoAdvanceFeedback(false, "Waktu habis!");
+      }
+
+      function advanceQuiz() {
+        clearQuizTimers();
+        if (quizMode === "survival") {
+          if (survivalLives <= 0) {
+            showQuizResults();
+          } else {
+            quizIndex++;
+            currentQ = buildQuestion(survivalPool[Math.floor(Math.random() * survivalPool.length)]);
+            renderQuizQuestion();
+          }
+        } else {
+          quizIndex++;
+          if (quizIndex < quizQuestions.length) {
+            currentQ = quizQuestions[quizIndex];
+            renderQuizQuestion();
+          } else {
+            showQuizResults();
+          }
+        }
+      }
+
+      function showQuizResults() {
+        clearQuizTimers();
+        byId("quiz-active").classList.add("hidden");
+        byId("quiz-results").classList.remove("hidden");
+
+        if (quizMode === "survival") {
+          if (quizCorrect > appState.survivalBest) {
+            appState.survivalBest = quizCorrect;
+            saveState();
+          }
+          byId("res-title").textContent = "Game Over!";
+          byId("res-subtitle").textContent = "3 nyawa telah habis.";
+          byId("res-val-1").textContent = String(quizCorrect);
+          byId("res-lbl-1").textContent = "Benar";
+          byId("res-val-2").textContent = String(appState.survivalBest);
+          byId("res-lbl-2").textContent = "Rekor";
+          byId("res-val-3").textContent = Math.max(4, 10 - Math.floor(quizCorrect / 5)) + "d";
+          byId("res-lbl-3").textContent = "Timer Akhir";
+          byId("res-best-note").textContent = "Rekor Survival terbaik kamu: " + appState.survivalBest + " soal benar";
+        } else if (quizMode === "review") {
+          var totalR = quizQuestions.length;
+          var pctR = totalR > 0 ? Math.round((quizCorrect / totalR) * 100) : 0;
+          byId("res-title").textContent = "Review Selesai!";
+          byId("res-subtitle").textContent = reviewRemovedCount + " kanji berhasil dihapus dari daftar salah.";
+          byId("res-val-1").textContent = pctR + "%";
+          byId("res-lbl-1").textContent = "Akurasi";
+          byId("res-val-2").textContent = String(reviewRemovedCount);
+          byId("res-lbl-2").textContent = "Dihapus";
+          byId("res-val-3").textContent = String(appState.wrongKanjiIds.length);
+          byId("res-lbl-3").textContent = "Sisa";
+          byId("res-best-note").textContent = "Sisa kanji di Review Salah: " + appState.wrongKanjiIds.length;
+        } else {
+          var total = quizQuestions.length;
+          var pct = total > 0 ? Math.round((quizCorrect / total) * 100) : 0;
+          if (pct > appState.bestScore) {
+            appState.bestScore = pct;
+            saveState();
+          }
+          byId("res-title").textContent = "Kuis Selesai!";
+          byId("res-subtitle").textContent = "Hasil mode Normal (" + total + " soal).";
+          byId("res-val-1").textContent = pct + "%";
+          byId("res-lbl-1").textContent = "Skor";
+          byId("res-val-2").textContent = String(quizCorrect);
+          byId("res-lbl-2").textContent = "Benar";
+          byId("res-val-3").textContent = String(quizWrong);
+          byId("res-lbl-3").textContent = "Salah";
+          byId("res-best-note").textContent = "Skor terbaik kamu: " + appState.bestScore + "%";
+        }
+        updateStatsUI();
+      }
+
+      // ============================================================
+      // DAFTAR TABEL (Pure Click/Tap Blur)
+      // ============================================================
+      function updateBlurButtons() {
+        byId("btn-blur-reading").classList.toggle("is-active", blurReading);
+        byId("btn-blur-meaning").classList.toggle("is-active", blurMeaning);
+      }
+
+      function renderTable() {
+        var babVal = byId("tbl-bab").value;
+        var statusVal = byId("tbl-status").value;
+        var q = byId("tbl-search").value.toLowerCase().trim();
+        var tbody = byId("tbl-body");
+        var emptyEl = byId("tbl-empty");
+        tbody.innerHTML = "";
+
+        var filtered = KANJI_DATA.filter(function (item) {
+          if (babVal !== "all" && item.bab !== parseInt(babVal, 10)) return false;
+          var isMem = appState.memorizedIds.indexOf(item.id) > -1;
+          if (statusVal === "hafal" && !isMem) return false;
+          if (statusVal === "belum" && isMem) return false;
+          if (!q) return true;
+          return item.k.toLowerCase().indexOf(q) > -1 ||
+                 item.y.toLowerCase().indexOf(q) > -1 ||
+                 item.a.toLowerCase().indexOf(q) > -1;
+        });
+
+        byId("tbl-count-badge").textContent = filtered.length + " kosakata";
+
+        if (filtered.length === 0) {
+          emptyEl.classList.remove("hidden");
+          return;
+        }
+        emptyEl.classList.add("hidden");
+
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < filtered.length; i++) {
+          var item = filtered[i];
+          var tr = document.createElement("tr");
+
+          var tdNo = document.createElement("td");
+          var numDiv = document.createElement("div");
+          numDiv.className = "text-xs font-semibold text-[#71717a]";
+          numDiv.textContent = String(item.no);
+          var babDiv = document.createElement("div");
+          babDiv.className = "text-[11px] font-bold text-[#c0392b]";
+          babDiv.textContent = "K" + item.bab;
+          tdNo.appendChild(numDiv);
+          tdNo.appendChild(babDiv);
+
+          var tdKanji = document.createElement("td");
+          tdKanji.className = "font-jp text-lg font-extrabold text-[#18181b]";
+          tdKanji.textContent = item.k;
+
+          var tdRead = document.createElement("td");
+          tdRead.className = "font-jp font-bold text-[#c0392b]";
+          tdRead.textContent = item.y;
+          if (blurReading) {
+            tdRead.classList.add("blur-cell");
+            tdRead.dataset.blurToggle = "1";
+          }
+
+          var tdMean = document.createElement("td");
+          tdMean.className = "text-[#18181b] font-bold";
+          tdMean.textContent = item.a;
+          if (blurMeaning) {
+            tdMean.classList.add("blur-cell");
+            tdMean.dataset.blurToggle = "1";
+          }
+
+          var tdStatus = document.createElement("td");
+          tdStatus.className = "text-center";
+          var isMem = appState.memorizedIds.indexOf(item.id) > -1;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.toggleMem = item.id;
+          btn.className = isMem
+            ? "min-h-[36px] px-3 rounded-full text-xs font-bold bg-[#ecfdf5] text-[#16a34a] border border-[#bbf7d0] cursor-pointer transition-colors"
+            : "min-h-[36px] px-3 rounded-full text-xs font-bold bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7] hover:border-[#c0392b] hover:text-[#c0392b] cursor-pointer transition-colors";
+          btn.textContent = isMem ? "Hafal ✓" : "Tandai";
+          tdStatus.appendChild(btn);
+
+          tr.appendChild(tdNo);
+          tr.appendChild(tdKanji);
+          tr.appendChild(tdRead);
+          tr.appendChild(tdMean);
+          tr.appendChild(tdStatus);
+          frag.appendChild(tr);
+        }
+        tbody.appendChild(frag);
+      }
+
+      // ============================================================
+      // RESET SKOR
+      // ============================================================
+      function triggerResetScore() {
+        openConfirm(
+          "Reset Skor Kuis?",
+          "Skor terbaik kuis Normal dan rekor Survival akan dikembalikan ke 0.",
+          function () {
+            clearQuizTimers();
+            appState.bestScore = 0;
+            appState.survivalBest = 0;
+            saveState();
+            updateStatsUI();
+          }
+        );
+      }
+
+      // ============================================================
+      // INIT
+      // ============================================================
+      function init() {
+        loadState();
+        quizNormalDuration = appState.quizDuration;
+        setQuizDuration(quizNormalDuration);
+
+        populateBabSelect(byId("fc-bab"));
+        populateBabSelect(byId("quiz-bab"));
+        populateBabSelect(byId("tbl-bab"));
+
+        // Navigation
+        byId("tab-flashcard").addEventListener("click", function () { switchTab("flashcard"); });
+        byId("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+        byId("tab-table").addEventListener("click", function () { switchTab("table"); });
+
+        // Header & Modals
+        byId("btn-open-mastered").addEventListener("click", openMasteredModal);
+        byId("btn-close-mastered").addEventListener("click", closeMasteredModal);
+        byId("btn-close-mastered-2").addEventListener("click", closeMasteredModal);
+        byId("modal-mastered-search").addEventListener("input", renderMasteredList);
+        byId("btn-header-reset").addEventListener("click", triggerResetScore);
+
+        byId("modal-mastered-list").addEventListener("click", function (e) {
+          var target = e.target.closest("[data-remove-id]");
+          if (!target) return;
+          toggleMemorized(target.dataset.removeId);
+          renderMasteredList();
+        });
+
+        byId("btn-clear-all-mastered").addEventListener("click", function () {
+          if (appState.memorizedIds.length === 0) return;
+          openConfirm(
+            "Hapus Semua Hafal?",
+            "Semua " + appState.memorizedIds.length + " kanji yang ditandai hafal akan dihapus dari daftar.",
+            function () {
+              appState.memorizedIds = [];
+              saveState();
+              updateStatsUI();
+              renderMasteredList();
+              applyFlashcardFilter();
+              renderTable();
+            }
+          );
+        });
+
+        byId("confirm-cancel").addEventListener("click", closeConfirm);
+        byId("confirm-ok").addEventListener("click", function () {
+          var fn = confirmCb;
+          closeConfirm();
+          if (typeof fn === "function") fn();
+        });
+
+        // Flashcard
+        byId("fc-bab").addEventListener("change", applyFlashcardFilter);
+        byId("fc-status").addEventListener("change", applyFlashcardFilter);
+        byId("fc-card-wrapper").addEventListener("click", function () {
+          fcFlipped = !fcFlipped;
+          renderFlashcard();
+        });
+        byId("fc-prev").addEventListener("click", function () {
+          fcIndex--;
+          fcFlipped = false;
+          renderFlashcard();
+        });
+        byId("fc-next").addEventListener("click", function () {
+          fcIndex++;
+          fcFlipped = false;
+          renderFlashcard();
+        });
+        byId("fc-shuffle").addEventListener("click", function () {
+          shuffle(fcDeck);
+          fcIndex = 0;
+          fcFlipped = false;
+          renderFlashcard();
+        });
+        byId("fc-toggle-mastered").addEventListener("click", function () {
+          if (fcDeck.length === 0) return;
+          toggleMemorized(fcDeck[fcIndex].id);
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (activeTab !== "flashcard") return;
+          var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "select" || tag === "textarea") return;
+          if (!byId("modal-mastered").classList.contains("hidden") || !byId("modal-confirm").classList.contains("hidden")) return;
+
+          if (e.code === "Space") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderFlashcard();
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            fcIndex++;
+            fcFlipped = false;
+            renderFlashcard();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            fcIndex--;
+            fcFlipped = false;
+            renderFlashcard();
+          } else if (e.key === "h" || e.key === "H") {
+            if (fcDeck.length > 0) toggleMemorized(fcDeck[fcIndex].id);
+          }
+        });
+
+        // Quiz
+        byId("qmode-btn-normal").addEventListener("click", function () { setQuizMode("normal"); });
+        byId("qmode-btn-survival").addEventListener("click", function () { setQuizMode("survival"); });
+        byId("qmode-btn-review").addEventListener("click", function () { setQuizMode("review"); });
+        byId("qdur-btn-5").addEventListener("click", function () { setQuizDuration(5); });
+        byId("qdur-btn-10").addEventListener("click", function () { setQuizDuration(10); });
+        byId("qdur-btn-15").addEventListener("click", function () { setQuizDuration(15); });
+        byId("qcnt-btn-10").addEventListener("click", function () { setQuizCount("10"); });
+        byId("qcnt-btn-20").addEventListener("click", function () { setQuizCount("20"); });
+        byId("qcnt-btn-all").addEventListener("click", function () { setQuizCount("all"); });
+        byId("qtype-btn-arti").addEventListener("click", function () { setQuizType("arti"); });
+        byId("qtype-btn-hiragana").addEventListener("click", function () { setQuizType("hiragana"); });
+        byId("qtype-btn-campuran").addEventListener("click", function () { setQuizType("campuran"); });
+        byId("btn-quiz-start").addEventListener("click", startQuiz);
+        byId("btn-quiz-exit").addEventListener("click", function () { setQuizMode(quizMode); });
+        byId("btn-res-retry").addEventListener("click", startQuiz);
+        byId("btn-res-settings").addEventListener("click", function () { setQuizMode(quizMode); });
+
+        byId("quiz-options").addEventListener("click", function (e) {
+          var btn = e.target.closest(".quiz-opt");
+          if (!btn || btn.disabled) return;
+          handleQuizAnswer(btn, btn.dataset.val);
+        });
+
+        byId("btn-clear-wrong-list").addEventListener("click", function () {
+          if (appState.wrongKanjiIds.length === 0) return;
+          openConfirm(
+            "Kosongkan Daftar Salah?",
+            "Semua " + appState.wrongKanjiIds.length + " kanji di daftar Review Salah akan dihapus.",
+            function () {
+              appState.wrongKanjiIds = [];
+              saveState();
+              updateStatsUI();
+              if (quizMode === "review") setQuizMode("review");
+            }
+          );
+        });
+
+        // Table
+        byId("tbl-search").addEventListener("input", renderTable);
+        byId("tbl-bab").addEventListener("change", renderTable);
+        byId("tbl-status").addEventListener("change", renderTable);
+        byId("btn-blur-reading").addEventListener("click", function () {
+          blurReading = !blurReading;
+          updateBlurButtons();
+          renderTable();
+        });
+        byId("btn-blur-meaning").addEventListener("click", function () {
+          blurMeaning = !blurMeaning;
+          updateBlurButtons();
+          renderTable();
+        });
+        byId("btn-blur-reset").addEventListener("click", function () {
+          blurReading = false;
+          blurMeaning = false;
+          updateBlurButtons();
+          renderTable();
+        });
+
+        byId("tbl-body").addEventListener("click", function (e) {
+          var blurTarget = e.target.closest("[data-blur-toggle]");
+          if (blurTarget) {
+            blurTarget.classList.toggle("revealed");
+            return;
+          }
+          var memTarget = e.target.closest("[data-toggle-mem]");
+          if (memTarget) {
+            toggleMemorized(memTarget.dataset.toggleMem);
+          }
+        });
+
+        updateStatsUI();
+        renderFlashcard();
+        renderTable();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
